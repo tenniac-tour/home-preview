@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TENNIAC 網球愛客｜打球、進步、比賽，一個帳號</title>
+<meta name="description" content="TENNIAC 網球愛客：平常打球在 TENNIAC，練球用 MOTION 看動作，上場到 TOUR 比賽。主辦每人 10 元就能自己開賽。">
+<style>
+:root{--ink:#1a1535;--blue:#3d6ee8;--sky:#19aae1;--line:#d8eefa;--canvas:#f4f8ff;--soft:#e8f6ff;--mute:#58657a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html{overflow-x:hidden}
+body{overflow-x:clip}
+body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--canvas);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(244,248,255,.86);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;gap:34px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;margin-right:auto;color:var(--ink)}
+.brand img{display:block;border-radius:50%}
+.logo{display:block;margin:0 auto;width:min(620px,82vw);height:auto}
+.menu{display:flex;gap:30px}
+.menu a{display:block;font-size:15px;font-weight:700;color:var(--blue);line-height:1.25}
+.menu a small{display:block;font-size:11px;font-weight:500;color:#9aa6bd;letter-spacing:.06em}
+.pill{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:800;font-size:16px;background:var(--blue);color:#fff;transition:.15s}
+.pill:hover{background:var(--ink)}
+.pill.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.pill.ghost:hover{background:var(--blue);color:#fff}
+.pill.sm{padding:9px 20px;font-size:14px}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;padding:110px 24px 70px}
+.ring{position:absolute;left:50%;top:50%;width:min(640px,92vw);aspect-ratio:1;transform:translate(-50%,-52%);pointer-events:none}
+.hero .in{position:relative;z-index:1}
+@keyframes ringspin{from{transform:translate(-50%,-52%) rotate(0)}to{transform:translate(-50%,-52%) rotate(360deg)}}
+@keyframes spinslow{to{transform:rotate(-360deg)}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.42}}
+.ring{animation:ringspin 36s linear infinite,breathe 6s ease-in-out infinite}
+.spin{animation:spinslow 18s linear infinite;transform-origin:50% 50%;transform-box:fill-box}
+.word{font-size:clamp(54px,11vw,128px);font-weight:900;letter-spacing:.06em;line-height:1;color:var(--blue)}
+.tag{margin-top:26px;font-size:clamp(18px,2.6vw,26px);font-weight:700;letter-spacing:.32em;color:var(--ink);padding-left:.32em}
+.sub{margin-top:14px;font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--ink)}
+.hero .go{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section[id]{scroll-margin-top:0}
+.scroll{z-index:2;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:row;align-items:flex-end;gap:9px;padding:10px 18px;cursor:pointer;color:var(--blue)}
+.scroll b{display:flex;flex-direction:column;align-items:center;padding-bottom:4px}
+.scroll span{writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;font-weight:700}
+.scroll i{position:relative;display:block;width:2px;height:62px;border-radius:2px;background:rgba(61,110,232,.18);overflow:hidden}
+.scroll i:before{content:"";position:absolute;left:0;top:-45%;width:100%;height:45%;border-radius:2px;background:linear-gradient(180deg,rgba(25,170,225,0),var(--blue));animation:flow 1.5s cubic-bezier(.55,0,.45,1) infinite}
+.scroll b:after{content:"";width:9px;height:9px;margin-top:-10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);animation:bob 1.5s ease-in-out infinite}
+@keyframes flow{to{top:100%}}
+@keyframes bob{0%,100%{transform:translateY(-4px) rotate(45deg);opacity:.35}60%{transform:translateY(3px) rotate(45deg);opacity:1}}
+.spin{position:absolute;right:6%;top:120px;width:150px;height:150px}
+.spin text{font-size:9.2px;letter-spacing:.14em;fill:#9aa6bd;font-weight:700}
+.spin .on{fill:var(--blue)}
+/* sections */
+section.s{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 48px;position:relative}
+section.s>.wrap{width:100%}
+.head{display:flex;align-items:flex-end;gap:22px;margin-bottom:clamp(28px,5vh,56px)}
+.head h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;color:var(--blue);line-height:1.15;white-space:nowrap}
+.head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--blue) 0 34%,#b9c6dd 34%);margin-bottom:12px;min-width:40px}
+.head p{font-size:16px;color:var(--mute);letter-spacing:.12em;margin-bottom:6px;white-space:nowrap}
+/* pillars */
+.pillars{position:relative;z-index:1;display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.pl{flex:1;max-width:215px;min-height:clamp(330px,47vh,430px);border-radius:999px 999px 0 0;padding:clamp(56px,9vh,92px) 14px 100px;text-align:center;color:#fff;
+ background:linear-gradient(180deg,var(--sky) 0,var(--blue) 46%,rgba(61,110,232,.82) 66%,rgba(61,110,232,0) 100%)}
+.pl:nth-child(even){margin-top:clamp(52px,10vh,118px)}
+.pl h3{font-size:25px;font-weight:800;letter-spacing:.08em;margin-bottom:14px}
+.pl h3 small{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;opacity:.85;margin-bottom:6px}
+.pl li{list-style:none;font-size:18px;font-weight:500;line-height:2.05}
+.pillars.three .pl{max-width:300px;min-height:clamp(370px,52vh,500px);padding-top:clamp(66px,11vh,112px)}
+.pillars.three .pl h3{font-size:34px}
+.glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--sky),var(--blue) 55%,rgba(61,110,232,0) 78%);opacity:.9;pointer-events:none}
+.glow.l{left:-90px;top:300px}.glow.r{right:-110px;top:70px}
+.note{margin-top:8px;text-align:center;font-size:16px;color:var(--mute);letter-spacing:.14em}
+/* number band */
+.band{text-align:center}
+.bignum{font-size:clamp(120px,22vw,260px);font-weight:900;line-height:.9;color:var(--blue);letter-spacing:-.02em}
+.bignum small{font-size:.18em;letter-spacing:.1em;margin-left:.2em;color:var(--ink)}
+.band p{font-size:clamp(18px,2.4vw,24px);font-weight:700;letter-spacing:.2em;margin-top:18px}
+.band .mute{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:.12em;margin-top:10px}
+/* price */
+.prices{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #b9c6dd}
+.pr{padding:38px 18px 8px;text-align:center;border-right:1px solid #dbe4f3}
+.pr:last-child{border-right:0}
+.pr .who{font-size:14px;font-weight:700;letter-spacing:.3em;color:var(--mute);padding-left:.3em}
+.pr .amt{font-size:clamp(44px,5.4vw,66px);font-weight:900;color:var(--blue);line-height:1.15;margin:8px 0 2px}
+.pr .unit{font-size:14px;color:var(--ink);font-weight:700;letter-spacing:.1em}
+.pr .inc{margin-top:14px;font-size:15px;color:var(--mute);line-height:1.8}
+
+/* podcast */
+.pod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wave{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:260px}
+.wave i{display:block;width:30px;border-radius:999px;background:linear-gradient(180deg,var(--sky),var(--blue));transform-origin:bottom;animation:wv 2.4s ease-in-out infinite}
+.wave i:nth-child(1){height:34%;animation-delay:-.2s}.wave i:nth-child(2){height:62%;animation-delay:-.9s}.wave i:nth-child(3){height:88%;animation-delay:-.4s}.wave i:nth-child(4){height:100%;animation-delay:-1.3s}.wave i:nth-child(5){height:70%;animation-delay:-.7s}.wave i:nth-child(6){height:92%;animation-delay:-1.8s}.wave i:nth-child(7){height:52%;animation-delay:-1.1s}.wave i:nth-child(8){height:30%;animation-delay:-.5s}
+@keyframes wv{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+.pod h3{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.35;letter-spacing:.06em}
+.pod p{margin-top:12px;color:var(--mute);letter-spacing:.12em}
+.pod .go{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+/* end */
+.last{overflow:hidden}
+.pblock{margin-top:clamp(20px,4.5vh,46px)}
+.last .head{margin-bottom:clamp(12px,2.6vh,26px)}
+.last .head h2{font-size:clamp(26px,3.4vw,40px)}
+.last .pod{grid-template-columns:auto 1fr;gap:clamp(28px,5vw,72px);justify-content:center}
+.last .wave{height:clamp(84px,15vh,140px);gap:9px;padding:0 20px}
+.last .wave i{width:20px}
+.last .pod h3{font-size:clamp(20px,2.4vw,28px)}
+.last .pod h3 br{display:none}
+.last .pod p{margin-top:6px;font-size:15px}
+.last .pod .go{margin-top:clamp(12px,2.2vh,20px)}
+.last .pod .pill{padding:9px 20px;font-size:14px}
+.last .pr{padding:clamp(14px,2.6vh,26px) 14px 4px}
+.last .pr .amt{font-size:clamp(34px,4.2vw,52px);margin:4px 0 0}
+.last .pr .inc{margin-top:8px;font-size:14px;line-height:1.65}
+.last .cta{margin-top:clamp(22px,4.5vh,50px)}
+.last .cta h2{font-size:clamp(24px,3.4vw,40px)}
+.last .cta .go{margin-top:clamp(14px,2.4vh,24px)}
+.cta{text-align:center;margin-top:clamp(48px,10vh,110px);position:relative;z-index:1}
+.cta h2{font-size:clamp(30px,4.8vw,56px);font-weight:900;color:var(--blue);letter-spacing:.06em}
+.cta .go{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.arc{position:absolute;left:-10%;right:-10%;bottom:-455px;height:560px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(61,110,232,0) 52%,var(--blue) 60%,var(--sky) 66%,rgba(25,170,225,0) 74%);filter:blur(6px);pointer-events:none}
+footer{padding:26px 0 34px;font-size:13px;color:var(--mute);border-top:1px solid #dbe4f3}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--blue);letter-spacing:.08em}
+footer a{margin-left:18px}
+@media(min-width:861px) and (min-height:740px){html{scroll-behavior:auto}}
+@media(max-width:860px){
+ .menu{display:none}
+ .spin{right:10px;top:78px;width:96px;height:96px}
+ section.s{min-height:0;display:block;padding:74px 0 80px}
+ .head{flex-wrap:wrap;gap:8px;margin-bottom:40px}
+ .head .rule{flex-basis:100%;order:3;margin:6px 0 0}
+ .head p{white-space:normal}
+ .pillars{flex-wrap:wrap;gap:12px}
+ .pl{flex:0 0 calc(50% - 6px);max-width:none;min-height:360px;padding:70px 10px 96px}
+ .pl:nth-child(even){margin-top:64px}
+ .pl h3{font-size:22px}.pl li{font-size:16px;line-height:1.95}
+ .pillars.three .pl{flex:0 0 100%;min-height:0;padding:74px 16px 100px;max-width:none;margin-top:0;border-radius:160px 160px 0 0}
+ .pillars.three .pl+.pl{margin-top:-46px}
+ .glow{display:none}
+
+ .pod,.last .pod{grid-template-columns:1fr;gap:22px;text-align:center}
+ .last .pod h3 br{display:inline}
+ .pod .go{justify-content:center}
+ .wave{height:170px;gap:9px}.wave i{width:22px}
+ .prices{grid-template-columns:1fr 1fr}
+ .pr:nth-child(2){border-right:0}
+ .pr:nth-child(n+3){border-top:1px solid #dbe4f3}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/tour-logo-640.png" alt="TENNIAC 網球愛客" width="44" height="44"><span>網球愛客</span></a>
+  <nav class="menu">
+    <a href="#service"><small>三個服務</small>Service</a>
+    <a href="#host"><small>給主辦</small>Host</a>
+    <a href="#podcast"><small>節目</small>Podcast</a>
+    <a href="#price"><small>價格</small>Price</a>
+  </nav>
+  <a class="pill sm" href="https://www.tenniactennis.com/">登入</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19aae1"/><stop offset=".45" stop-color="#3d6ee8"/><stop offset=".8" stop-color="#ffffff"/><stop offset="1" stop-color="#3d6ee8"/></linearGradient>
+      <filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <ellipse cx="200" cy="200" rx="150" ry="168" fill="none" stroke="url(#g1)" stroke-width="44" filter="url(#b1)" transform="rotate(-28 200 200)" stroke-dasharray="820 190" stroke-linecap="round"/>
+  </svg>
+  <svg class="spin" viewBox="0 0 100 100" aria-hidden="true">
+    <path id="c1" d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none"/>
+    <text><textPath href="#c1" textLength="246" lengthAdjust="spacing"><tspan class="on">TENNIAC</tspan> · MOTION · TOUR · PODCAST ·</textPath></text>
+  </svg>
+  <div class="in">
+    <img class="logo" src="assets/tenniac-wordmark-blue.png" alt="tenniac" width="1200" height="292">
+    <h1 class="tag">打球・進步・比賽</h1>
+    <div class="sub">一個帳號，全部算數</div>
+    <div class="go"><a class="pill" href="https://www.tenniactennis.com/">免費加入</a><a class="pill ghost" href="https://tour.tenniactennis.com/">看全台賽事</a></div>
+  </div>
+  <a class="scroll" href="#service" aria-label="往下看三個服務"><span>Scroll</span><b><i></i></b></a>
+</section>
+
+<section class="s" id="service"><div class="wrap">
+  <div class="glow l"></div><div class="glow r"></div>
+  <div class="head"><h2>Service</h2><div class="rule"></div><p>三個服務，一個循環</p></div>
+  <div class="pillars three">
+    <div class="pl"><h3><small>平常</small>TENNIAC</h3><ul><li>球場</li><li>課程與學院</li><li>球友互評</li><li>成就與獎盃</li></ul></div>
+    <div class="pl"><h3><small>練球</small>MOTION</h3><ul><li>影片動作分析</li><li>會員每月 3 次</li><li>可單次購買</li></ul></div>
+    <div class="pl"><h3><small>上場</small>TOUR</h3><ul><li>全台賽事</li><li>線上報名</li><li>掃碼報到</li><li>籤表與比分</li></ul></div>
+  </div>
+  <p class="note">戰績與成就，回到同一個帳號</p>
+</div></section>
+
+<section class="s" id="host"><div class="wrap">
+  <div class="glow r"></div>
+  <div class="head"><h2>Host</h2><div class="rule"></div><p>給主辦的賽事系統</p></div>
+  <div class="pillars">
+    <div class="pl"><h3>開賽</h3><ul><li>自助建立</li><li>線上報名</li><li>名單匯入</li></ul></div>
+    <div class="pl"><h3>賽制</h3><ul><li>單淘汰</li><li>雙敗淘汰</li><li>循環賽</li><li>瑞士制</li><li>團體賽</li></ul></div>
+    <div class="pl"><h3>現場</h3><ul><li>掃碼報到</li><li>手機計分</li><li>輪播看板</li></ul></div>
+    <div class="pl"><h3>曝光</h3><ul><li>全台賽事總覽</li><li>賽事獨立網頁</li><li>首頁固定</li></ul></div>
+    <div class="pl"><h3>球種</h3><ul><li>硬式網球</li><li>軟式網球</li><li>匹克球</li><li>Padel</li></ul></div>
+  </div>
+</div></section>
+
+<section class="s last" id="podcast"><div class="wrap">
+  <div class="head"><h2>Podcast</h2><div class="rule"></div><p>網球愛客 Tenniac Podcast</p></div>
+  <div class="pod">
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <h3>輕鬆認識<br>台灣網球生態圈</h3>
+      <p>球友、教練、主辦，一集一個故事</p>
+      <div class="go">
+        <a class="pill" href="https://podcasts.apple.com/tw/podcast/%E7%B6%B2%E7%90%83%E6%84%9B%E5%AE%A2-tenniac-podcast/id1868209386">Apple Podcasts</a>
+        <a class="pill ghost" href="https://player.soundon.fm/p/18b9afd3-979f-4add-b390-9bed8a081b0f">SoundOn</a>
+        <a class="pill ghost" href="https://www.youtube.com/playlist?list=PLBvyuejjya0cv4dbJ4jrSK6Mrt2FzDRd-">YouTube</a>
+      </div>
+    </div>
+  </div>
+  <div class="pblock" id="price">
+  <div class="head"><h2>Price</h2><div class="rule"></div><p>全部寫出來，不用問</p></div>
+  <div class="prices">
+    <div class="pr"><div class="who">球友</div><div class="amt">0</div><div class="unit">免費加入</div><div class="inc">看賽事・報名<br>籤表與比分</div></div>
+    <div class="pr"><div class="who">進階會員</div><div class="amt">199</div><div class="unit">元／月</div><div class="inc">MOTION 每月 3 次<br>可建立賽事</div></div>
+    <div class="pr"><div class="who">學院</div><div class="amt">1,449</div><div class="unit">元／月起</div><div class="inc">含助教席次<br>可建立賽事</div></div>
+    <div class="pr"><div class="who">主辦</div><div class="amt">10</div><div class="unit">元／每位參賽者</div><div class="inc">私人賽事免費<br>終極包 5,000／場</div></div>
+  </div>
+  </div>
+  <div class="cta">
+    <h2>從今天這一場球開始</h2>
+    <div class="go"><a class="pill" href="https://www.tenniactennis.com/">免費加入</a><a class="pill ghost" href="https://tour.tenniactennis.com/">我要辦比賽</a></div>
+  </div>
+</div><div class="arc"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>tenniac 網球愛客</b>　TENNIAC・MOTION・TOUR</div>
+  <div><a href="https://www.tenniactennis.com/">TENNIAC</a><a href="https://tour.tenniactennis.com/">TOUR 全台賽事</a><a href="#podcast">Podcast</a><a href="https://www.instagram.com/tenniactw/">Instagram</a></div>
+</div></footer>
+<script>
+(function(){
+  var mq=window.matchMedia('(min-width:861px) and (min-height:740px)');
+  var secs=[].slice.call(document.querySelectorAll('.hero,section.s'));
+  var busy=false,lockUntil=0;
+  function maxY(){return document.documentElement.scrollHeight-window.innerHeight}
+  function stops(){var m=maxY(),a=[];secs.forEach(function(e){var y=Math.min(Math.round(e.getBoundingClientRect().top+window.scrollY),m);if(a.indexOf(y)<0)a.push(y)});if(a[a.length-1]<m)a.push(m);return a}
+  function nearest(st){var y=window.scrollY,b=0;for(var i=1;i<st.length;i++){if(Math.abs(st[i]-y)<Math.abs(st[b]-y))b=i}return b}
+  function go(y){
+    var s=window.scrollY,d=y-s;if(Math.abs(d)<2)return;
+    busy=true;var t0=performance.now(),T=Math.min(1100,650+Math.abs(d)/6);
+    function step(n){var p=Math.min(1,(n-t0)/T),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;window.scrollTo(0,s+d*e);
+      if(p<1)requestAnimationFrame(step);else{busy=false;lockUntil=performance.now()+260}}
+    requestAnimationFrame(step)}
+  function move(dir){var st=stops(),i=nearest(st)+dir;if(i<0||i>=st.length)return;go(st[i])}
+  window.addEventListener('wheel',function(e){
+    if(!mq.matches||e.ctrlKey)return;e.preventDefault();
+    if(busy||performance.now()<lockUntil||Math.abs(e.deltaY)<6)return;move(e.deltaY>0?1:-1)},{passive:false});
+  window.addEventListener('keydown',function(e){
+    if(!mq.matches||busy)return;var k=e.key,dir=0;
+    if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))dir=1;
+    else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))dir=-1;
+    else if(k==='Home'){e.preventDefault();go(0);return}
+    else if(k==='End'){e.preventDefault();go(maxY());return}
+    if(dir){e.preventDefault();move(dir)}});
+  [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));if(!t||!mq.matches)return;t=t.closest('.hero,section.s')||t;
+      e.preventDefault();go(Math.min(Math.round(t.getBoundingClientRect().top+window.scrollY),maxY()))})});
+})();
+</script>
+</body>
+</html>
