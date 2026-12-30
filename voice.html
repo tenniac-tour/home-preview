@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>自動播報示範｜TENNIAC TOUR</title>
+<style>
+  :root { --blue:#1f4fd8; --ink:#1c2340; --mute:#5b6485; --line:#d5dbf2; --soft:#f4f8ff; --ok:#12805c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--blue); color:#fff; padding:18px 20px; }
+  header h1 { margin:0; font-size:1.3rem; }
+  header p { margin:6px 0 0; opacity:.85; font-size:.9rem; }
+  main { max-width:980px; margin:0 auto; padding:18px 16px 60px; display:grid; gap:18px; }
+  section { border:1px solid var(--line); border-radius:14px; padding:16px; }
+  h2 { margin:0 0 12px; font-size:1.05rem; }
+  .gate { background:var(--soft); text-align:center; padding:26px 16px; }
+  .gate.on { background:#eaf7f1; border-color:#b9e2d0; }
+  button { font:inherit; border-radius:10px; border:1px solid var(--blue); background:var(--blue); color:#fff; padding:10px 16px; cursor:pointer; font-weight:700; }
+  button.ghost { background:#fff; color:var(--blue); }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  .big { font-size:1.15rem; padding:14px 26px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 18px; }
+  label { display:grid; gap:6px; font-size:.9rem; color:var(--mute); }
+  select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; color:var(--ink); width:100%; }
+  input[type=range] { width:100%; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .courts { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .court { border:1px solid var(--line); border-radius:12px; padding:14px; display:grid; gap:8px; }
+  .court.speaking { border-color:var(--blue); box-shadow:0 0 0 3px #1f4fd833; }
+  .court b { font-size:1.05rem; }
+  .tag { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; background:var(--soft); color:var(--blue); font-weight:700; }
+  .tag.called { background:#eaf7f1; color:var(--ok); }
+  .langs { font-size:.8rem; color:var(--blue); font-weight:700; }
+  small { color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  .miss { color:#a14a00; }
+  #log { font-size:.85rem; color:var(--mute); margin:0; padding-left:18px; max-height:170px; overflow:auto; }
+  .note { font-size:.85rem; color:var(--mute); margin:10px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>自動播報示範</h1>
+  <p>TENNIAC TOUR｜這是示範頁，選手是虛構的，還不是正式功能。把這台裝置接上喇叭或廣播系統就能聽到實際效果。</p>
+</header>
+<main>
+
+  <section class="gate" id="gate">
+    <button class="big" id="enable">🔊 第一步：點這裡開啟聲音</button>
+    <p class="note" id="gateNote">瀏覽器規定：要先有人點一下，之後才會自動播報。每次重新開這一頁都要點一次。</p>
+  </section>
+
+  <section>
+    <h2>聲音設定</h2>
+    <div class="grid">
+      <label>男聲／女聲
+        <select id="gender">
+          <option value="f">女聲</option>
+          <option value="m">男聲</option>
+        </select>
+      </label>
+      <label>語言規則
+        <select id="rule">
+          <option value="nat">先念中文，再念選手國籍的語言</option>
+          <option value="zh">只念中文</option>
+        </select>
+      </label>
+      <label>語速：<span id="rateV">0.9</span>
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9">
+      </label>
+      <label>音量：<span id="volV">100%</span>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="1">
+      </label>
+      <label>提示音
+        <select id="chime">
+          <option value="ding">叮咚（兩聲）</option>
+          <option value="three">三聲上行</option>
+          <option value="none">不要提示音</option>
+        </select>
+      </label>
+      <label>每種語言念幾次
+        <select id="times">
+          <option value="1">念一次</option>
+          <option value="2">念兩次</option>
+        </select>
+      </label>
+    </div>
+
+    <h2 style="margin-top:18px">這台裝置實際會用的語音</h2>
+    <table>
+      <thead><tr><th>語言</th><th>用哪個語音</th><th>試聽</th></tr></thead>
+      <tbody id="voiceTable"></tbody>
+    </table>
+    <p class="note">語音是這台裝置和瀏覽器內建的，每台不一樣。某個語言沒有你選的性別時，會改用另一個性別並標示出來；完全沒有那個語言的語音時，那一段會跳過。</p>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="stop" disabled>停止播放</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>現場（模擬賽務按叫號）</h2>
+    <div class="courts" id="courts"></div>
+    <p class="note">幾場同時叫號時會排隊，一場念完才念下一場，不會疊在一起。</p>
+  </section>
+
+  <section>
+    <h2>播報紀錄</h2>
+    <ol id="log"></ol>
+  </section>
+
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var LANGS = {
+    zh: { label: '中文（台灣國語）', match: /^zh/i, prefer: /TW|Hant/i,
+      call: function (c, d, a, b) { return d + '，請，' + a + ' 選手，' + b + ' 選手，到第 ' + c + ' 球場預備。'; },
+      next: function (c, d, a, b) { return '下一場，請，' + a + ' 選手，' + b + ' 選手，到第 ' + c + ' 球場旁等候。'; },
+      test: '男子單打，請選手到第 1 球場預備。' },
+    ja: { label: '日文', match: /^ja/i,
+      call: function (c, d, a, b) { return d + '、' + a + ' 選手、' + b + ' 選手、第' + c + 'コートへお越しください。'; },
+      next: function (c, d, a, b) { return '次の試合、' + a + ' 選手、' + b + ' 選手、第' + c + 'コートのそばでお待ちください。'; },
+      test: '男子シングルス、選手は第1コートへお越しください。' },
+    en: { label: '英文', match: /^en/i, prefer: /US/i,
+      call: function (c, d, a, b) { return d + '. ' + a + ', and ' + b + ', please report to court ' + c + '.'; },
+      next: function (c, d, a, b) { return 'Next match. ' + a + ', and ' + b + ', please wait beside court ' + c + '.'; },
+      test: 'Men\'s Singles. Players, please report to court 1.' },
+    ko: { label: '韓文', match: /^ko/i,
+      call: function (c, d, a, b) { return d + ', ' + a + ' 선수, ' + b + ' 선수, ' + c + '번 코트로 와 주시기 바랍니다.'; },
+      next: function (c, d, a, b) { return '다음 경기, ' + a + ' 선수, ' + b + ' 선수, ' + c + '번 코트 옆에서 대기해 주시기 바랍니다.'; },
+      test: '남자 단식, 선수는 1번 코트로 와 주시기 바랍니다.' }
+  };
+  var NAT_LANG = { TW: 'zh', JP: 'ja', US: 'en', KR: 'ko' };
+  var NAT_LABEL = { TW: '台灣', JP: '日本', US: '美國', KR: '韓國' };
+  var DIV = {
+    ms: { zh: '男子單打', ja: '男子シングルス', en: 'Men\'s Singles', ko: '남자 단식' },
+    ws: { zh: '女子單打', ja: '女子シングルス', en: 'Women\'s Singles', ko: '여자 단식' }
+  };
+  // 虛構選手。每位選手在各語言各有一個「念法」，語音才念得對。
+  var P = {
+    wang: { nat: 'TW', zh: '王大明', ja: 'ワン・ダーミン', en: 'Wang Ta-Ming', ko: '왕다밍' },
+    sato: { nat: 'JP', zh: '佐藤健太', ja: 'さとう けんた', en: 'Kenta Sato', ko: '사토 켄타' },
+    chang: { nat: 'TW', zh: '張雅婷', ja: 'チャン・ヤーティン', en: 'Chang Ya-Ting', ko: '장야팅' },
+    huang: { nat: 'TW', zh: '黃詩涵', ja: 'ホァン・シーハン', en: 'Huang Shih-Han', ko: '황스한' },
+    lin: { nat: 'TW', zh: '林柏翰', ja: 'リン・ボーハン', en: 'Lin Po-Han', ko: '린보한' },
+    brown: { nat: 'US', zh: '麥可布朗', ja: 'マイケル・ブラウン', en: 'Michael Brown', ko: '마이클 브라운' },
+    yama: { nat: 'JP', zh: '山本美咲', ja: 'やまもと みさき', en: 'Misaki Yamamoto', ko: '야마모토 미사키' },
+    kim: { nat: 'KR', zh: '金敏智', ja: 'キム・ミンジ', en: 'Kim Min-Ji', ko: '김민지' }
+  };
+  var matches = [
+    { court: 1, div: 'ms', a: P.wang, b: P.sato, next: [P.lin, P.brown] },
+    { court: 2, div: 'ws', a: P.chang, b: P.huang, next: [P.yama, P.kim] },
+    { court: 3, div: 'ms', a: P.lin, b: P.brown, next: [P.wang, P.sato] },
+    { court: 4, div: 'ws', a: P.yama, b: P.kim, next: [P.chang, P.huang] }
+  ];
+
+  var FEMALE = /HanHan|Hanhan|Yating|HsiaoChen|HsiaoYu|Mei-?Jia|Huihui|Yaoyao|Xiaoxiao|Xiaoyi|Tracy|Sin-?ji|Ting-?Ting|Nanami|Haruka|Ayumi|Sayaka|Kyoko|O-ren|Zira|Jenny|Aria|Michelle|Samantha|Karen|Susan|Heami|Sun-?Hi|Yuna|Female|女/i;
+  var MALE = /Zhiwei|YunJhe|Yunxi|Yunyang|Kangkang|Keita|Ichiro|Otoya|Hattori|David|Mark|Guy|Daniel|Alex|Fred|InJoon|Male|男/i;
+  function genderOf(v) { return FEMALE.test(v.name) ? 'f' : MALE.test(v.name) ? 'm' : '?'; }
+  var GLABEL = { f: '女聲', m: '男聲', '?': '性別不明' };
+
+  var enabled = false, ctx = null, voices = [], queue = [], busy = false;
+  var synth = window.speechSynthesis;
+
+  function log(text) {
+    var li = document.createElement('li');
+    li.textContent = new Date().toTimeString().slice(0, 8) + '　' + text;
+    $('log').prepend(li);
+  }
+
+  function pickVoice(code) {
+    var L = LANGS[code], want = $('gender').value;
+    var list = voices.filter(function (v) { return L.match.test(v.lang); });
+    if (!list.length) return null;
+    if (L.prefer) {
+      var pref = list.filter(function (v) { return L.prefer.test(v.lang); });
+      if (pref.length) list = pref;
+    }
+    var hit = list.filter(function (v) { return genderOf(v) === want; })[0];
+    return hit || list[0];
+  }
+
+  function renderVoices() {
+    var body = $('voiceTable'); body.textContent = '';
+    Object.keys(LANGS).forEach(function (code) {
+      var v = pickVoice(code), tr = document.createElement('tr');
+      var c1 = document.createElement('td'); c1.textContent = LANGS[code].label;
+      var c2 = document.createElement('td');
+      if (!v) { c2.textContent = '這台裝置沒有這個語言的語音（要到系統設定安裝）'; c2.className = 'miss'; }
+      else {
+        var g = genderOf(v);
+        c2.textContent = v.name + '（' + v.lang + '，' + GLABEL[g] + '）';
+        if (g !== $('gender').value) { c2.textContent += '　← 沒有' + GLABEL[$('gender').value] + '，先用這個'; c2.className = 'miss'; }
+      }
+      var c3 = document.createElement('td'), b = document.createElement('button');
+      b.className = 'ghost'; b.textContent = '試聽'; b.disabled = !v || !enabled;
+      b.onclick = function () { announce([{ lang: code, text: LANGS[code].test }], null, '試聽 ' + LANGS[code].label); };
+      c3.appendChild(b);
+      [c1, c2, c3].forEach(function (x) { tr.appendChild(x); });
+      body.appendChild(tr);
+    });
+  }
+  function loadVoices() { voices = synth ? synth.getVoices() : []; renderVoices(); }
+
+  function tone(freq, start, dur) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    var v = Number($('vol').value) * 0.5;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(Math.max(v, 0.0002), ctx.currentTime + start + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime + start); o.stop(ctx.currentTime + start + dur + 0.05);
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function playChime() {
+    var kind = $('chime').value;
+    if (kind === 'none' || !ctx) return Promise.resolve();
+    if (kind === 'ding') { tone(784, 0, 0.7); tone(622, 0.45, 0.9); return wait(1500); }
+    tone(523, 0, 0.45); tone(659, 0.3, 0.45); tone(784, 0.6, 0.8); return wait(1600);
+  }
+  function speak(part) {
+    return new Promise(function (resolve) {
+      var v = pickVoice(part.lang);
+      if (!synth || !v) { log('跳過（沒有' + LANGS[part.lang].label + '語音）：' + part.text); return resolve(); }
+      var u = new SpeechSynthesisUtterance(part.text);
+      u.voice = v; u.lang = v.lang;
+      u.rate = Number($('rate').value); u.volume = Number($('vol').value);
+      u.onend = resolve; u.onerror = resolve;
+      log('念 ' + LANGS[part.lang].label + '：' + part.text);
+      synth.speak(u);
+    });
+  }
+
+  // 這一場要念哪些語言：中文永遠第一，再依兩位選手的國籍加上去（不重複）。
+  function langsFor(a, b) {
+    var out = ['zh'];
+    if ($('rule').value === 'nat') [a, b].forEach(function (p) {
+      var code = NAT_LANG[p.nat];
+      if (code && out.indexOf(code) < 0) out.push(code);
+    });
+    return out;
+  }
+  function parts(kind, m, a, b) {
+    return langsFor(a, b).map(function (code) {
+      return { lang: code, text: LANGS[code][kind](m.court, DIV[m.div][code], a[code], b[code]) };
+    });
+  }
+
+  function announce(list, cardId, title) {
+    if (!enabled) { alert('請先點最上面的「開啟聲音」。'); return; }
+    queue.push({ list: list, cardId: cardId });
+    log('排入播報：' + title);
+    pump();
+  }
+  function pump() {
+    if (busy || !queue.length) return;
+    busy = true; $('stop').disabled = false;
+    var job = queue.shift(), card = job.cardId ? $(job.cardId) : null;
+    if (card) card.classList.add('speaking');
+    var times = Number($('times').value), chain = playChime();
+    job.list.forEach(function (part) {
+      for (var i = 0; i < times; i++) chain = chain.then(function () { return speak(part); }).then(function () { return wait(500); });
+    });
+    chain.then(function () {
+      if (card) card.classList.remove('speaking');
+      busy = false; $('stop').disabled = queue.length === 0;
+      return wait(600);
+    }).then(pump);
+  }
+
+  function render() {
+    var box = $('courts'); box.textContent = '';
+    matches.forEach(function (m, i) {
+      var el = document.createElement('div'); el.className = 'court'; el.id = 'court' + i;
+      var head = document.createElement('div');
+      var b = document.createElement('b'); b.textContent = '第 ' + m.court + ' 球場';
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '待叫號'; tag.style.marginLeft = '8px';
+      head.appendChild(b); head.appendChild(tag);
+      var d = document.createElement('small'); d.textContent = DIV[m.div].zh;
+      var p = document.createElement('div');
+      p.textContent = m.a.zh + '（' + NAT_LABEL[m.a.nat] + '） vs ' + m.b.zh + '（' + NAT_LABEL[m.b.nat] + '）';
+      var lg = document.createElement('div'); lg.className = 'langs';
+      lg.textContent = '會念：' + langsFor(m.a, m.b).map(function (c) { return LANGS[c].label; }).join(' → ');
+      var n = document.createElement('small');
+      n.textContent = '下一場：' + m.next[0].zh + ' vs ' + m.next[1].zh;
+      var row = document.createElement('div'); row.className = 'row';
+      var call = document.createElement('button'); call.textContent = '叫號';
+      call.onclick = function () {
+        tag.textContent = '已叫號'; tag.className = 'tag called';
+        announce(parts('call', m, m.a, m.b), el.id, '第 ' + m.court + ' 球場叫號');
+      };
+      var nx = document.createElement('button'); nx.className = 'ghost'; nx.textContent = '預告下一場';
+      nx.onclick = function () { announce(parts('next', m, m.next[0], m.next[1]), el.id, '第 ' + m.court + ' 球場預告下一場'); };
+      row.appendChild(call); row.appendChild(nx);
+      [head, d, p, lg, n, row].forEach(function (x) { el.appendChild(x); });
+      box.appendChild(el);
+    });
+  }
+
+  $('enable').onclick = function () {
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; }
+    enabled = true;
+    $('gate').classList.add('on');
+    $('enable').textContent = '✅ 聲音已開啟'; $('enable').disabled = true;
+    $('gateNote').textContent = '現在按下面任何一場的「叫號」，就會自動播報。';
+    loadVoices();
+    announce([{ lang: 'zh', text: '聲音已開啟，自動播報準備完成。' }], null, '開啟聲音');
+  };
+  $('stop').onclick = function () { queue = []; if (synth) synth.cancel(); log('已停止播放'); };
+  $('rate').oninput = function () { $('rateV').textContent = this.value; };
+  $('vol').oninput = function () { $('volV').textContent = Math.round(this.value * 100) + '%'; };
+  $('gender').onchange = renderVoices;
+  $('rule').onchange = render;
+
+  render(); loadVoices();
+  if (synth) synth.onvoiceschanged = loadVoices;
+})();
+</script>
+</body>
+</html>
