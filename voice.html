@@ -177,7 +177,14 @@
     var L = LANGS[code], want = $('gender').value;
     var list = voices.filter(function (v) { return L.match.test(v.lang); });
     if (!list.length) return null;
-    if (L.prefer) {
+    if (code === 'zh') {
+      // 只用台灣國語；沒有才用普通話。廣東話（香港、澳門、粵語）一律不用。
+      var isYue = function (v) { return /HK|MO|yue|Cantonese|粵|廣東|香港/i.test(v.lang + ' ' + v.name); };
+      var tw = list.filter(function (v) { return /TW/i.test(v.lang) && !isYue(v); });
+      var cn = list.filter(function (v) { return !isYue(v); });
+      list = tw.length ? tw : cn;
+      if (!list.length) return null;
+    } else if (L.prefer) {
       var pref = list.filter(function (v) { return L.prefer.test(v.lang); });
       if (pref.length) list = pref;
     }
@@ -191,7 +198,7 @@
       var v = pickVoice(code), tr = document.createElement('tr');
       var c1 = document.createElement('td'); c1.textContent = LANGS[code].label;
       var c2 = document.createElement('td');
-      if (!v) { c2.textContent = '這台裝置沒有這個語言的語音（要到系統設定安裝）'; c2.className = 'miss'; }
+      if (!v) { c2.textContent = code === 'zh' ? '這台裝置沒有國語語音（只有廣東話或沒有中文），要到系統設定安裝' : '這台裝置沒有這個語言的語音（要到系統設定安裝）'; c2.className = 'miss'; }
       else {
         var g = genderOf(v);
         c2.textContent = v.name + '（' + v.lang + '，' + GLABEL[g] + '）';
@@ -229,7 +236,7 @@
       var v = pickVoice(part.lang);
       if (!synth || !v) { log('跳過（沒有' + LANGS[part.lang].label + '語音）：' + part.text); return resolve(); }
       var u = new SpeechSynthesisUtterance(part.text);
-      u.voice = v; u.lang = v.lang;
+      u.voice = v; u.lang = (part.lang === 'zh' && /TW/i.test(v.lang)) ? 'zh-TW' : v.lang.replace(/_/g, '-').replace(/-#.*$/, '');
       u.rate = Number($('rate').value); u.volume = Number($('vol').value);
       u.onend = resolve; u.onerror = resolve;
       log('念 ' + LANGS[part.lang].label + '：' + part.text);
